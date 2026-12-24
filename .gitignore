@@ -1,0 +1,5 @@
+.work/
+.playwright-cli/
+.taste-skill/
+*.zip
+.agents/
