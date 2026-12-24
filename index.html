@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b120e" />
+    <title>Оранжерея — кальян-бар в Орле · Весёлая, 4</title>
+    <meta
+      name="description"
+      content="Фотографии зала, меню и бронирование столов в Оранжерее на Весёлой улице, 4 в Орле. Каждый день с 16:00."
+    />
+    <link rel="icon" href="assets/logo.webp" />
+    <link
+      rel="preload"
+      href="assets/cormorant-garamond-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#about">К содержанию</a>
+    <div class="motes" aria-hidden="true"></div>
+    <main>
+      <section class="hero" id="home">
+        <img
+          class="room"
+          src="assets/26.webp"
+          width="1280"
+          height="960"
+          alt="Вечерний зал с настенной росписью и зеленью"
+          fetchpriority="high"
+        />
+        <div class="shade"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+        <header>
+          <img src="assets/logo.webp" alt="Оранжерея" width="96" height="96" />
+          <nav>
+            <a href="#about">О нас</a><a href="#gallery">Интерьер</a
+            ><a href="#menu">Меню</a><a href="#reviews">Отзывы</a
+            ><a href="#contacts">Контакты</a>
+          </nav>
+          <a href="tel:+79200880505">+7 920 088-05-05</a>
+          <button
+            class="burger"
+            aria-label="Открыть меню"
+            data-open="navigation"
+          >
+            <span></span><span></span>
+          </button>
+        </header>
+        <div class="title">
+          <p>Кальян-бар в Орле</p>
+          <h1>Оранжерея</h1>
+          <div>Оставьте город за дверью</div>
+          <a class="gold" href="tel:+79200880505">Забронировать стол</a>
+        </div>
+        <div class="base">
+          <a href="#contacts"
+            ><svg width="22" height="25" viewBox="0 0 24 28" aria-hidden="true">
+              <path d="M12 26S2 15 2 11a10 10 0 1 1 20 0c0 5-10 15-10 15Z" />
+              <circle cx="12" cy="11" r="3.5" /></svg
+            >Орёл, Весёлая, 4</a
+          >
+          <a class="down" href="#about" aria-label="Перейти к разделу о нас"
+            ><svg width="31" height="34" viewBox="0 0 32 34" aria-hidden="true">
+              <path d="M16 1v30M2 17l14 14 14-14" /></svg
+          ></a>
+          <span>18+</span>
+        </div>
+      </section>
+      <section class="split wrap" id="about">
+        <div>
+          <h2>Сад на<br />Весёлой</h2>
+          <p>
+            У окна сквозь жалюзи пробивается вечерний свет. В глубине зала
+            загораются лампы, а с кирпичной стены на вас смотрит девушка в
+            тропических листьях.
+          </p>
+          <p>
+            Приходите вдвоём на чай или собирайте друзей за большим столом.
+            Можно взять настольную игру или сыграть на приставке на большом
+            экране.
+          </p>
+          <a class="line" href="#contacts">Как нас найти</a>
+        </div>
+        <img
+          loading="lazy"
+          src="assets/2.webp"
+          width="1024"
+          height="1280"
+          alt="Солнечные лучи на столе у окна"
+        />
+      </section>
+      <section id="gallery" class="wrap">
+        <div class="row">
+          <h2>Внутри сада</h2>
+          <div class="controls">
+            <button data-step="-1" aria-label="Предыдущий кадр">←</button
+            ><button data-step="1" aria-label="Следующий кадр">→</button>
+          </div>
+        </div>
+        <div class="track" aria-label="Фотографии интерьера"></div>
+      </section>
+      <section class="wrap split" id="menu">
+        <img
+          src="assets/1.webp"
+          width="1024"
+          height="1280"
+          alt="Сервировка стола в Оранжерее"
+          loading="lazy"
+        />
+        <div>
+          <h2>Меню</h2>
+          <div id="tabs" role="group" aria-label="Разделы меню"></div>
+          <ul id="items" aria-live="polite"></ul>
+          <a class="line" href="https://yandex.ru/maps/org/206925296822/menu/"
+            >Меню на Яндекс Картах ↗</a
+          >
+        </div>
+      </section>
+      <section class="tea">
+        <img
+          src="assets/42.webp"
+          alt="Чай разливают в стеклянную чашку"
+          width="828"
+          height="826"
+          loading="lazy"
+        />
+        <div>
+          <h2>Время чая</h2>
+          <p>
+            Закажите чайную композицию к столу. Расскажите мастеру, какие
+            ароматы любите, и он поможет выбрать сбор для вашей компании.
+          </p>
+        </div>
+      </section>
+      <section
+        id="reviews"
+        class="reviews"
+        aria-labelledby="guestTitle"
+        aria-roledescription="карусель"
+      >
+        <div class="rating">
+          <canvas
+            id="bloom"
+            width="640"
+            height="640"
+            aria-hidden="true"
+          ></canvas>
+          <div>
+            <strong>4,9</strong><span aria-hidden="true">★★★★★</span>
+            <p>Рейтинг на Яндекс Картах</p>
+          </div>
+        </div>
+        <div class="quotes">
+          <h2 id="guestTitle">Отзывы гостей</h2>
+          <div class="slides" aria-live="polite" aria-atomic="true">
+            <figure>
+              <blockquote>
+                «Отличное место для того, чтобы отдохнуть и расслабиться!»
+              </blockquote>
+              <figcaption>Денис Блинов</figcaption>
+            </figure>
+            <figure>
+              <blockquote>
+                «Очень понравилась атмосфера в этом месте – уютный интерьер,
+                приятная музыка и отличный сервис!»
+              </blockquote>
+              <figcaption>Дмитрий Бугаев</figcaption>
+            </figure>
+            <figure>
+              <blockquote>
+                «Приходим сюда с компанией друзей постоянно.»
+              </blockquote>
+              <figcaption>Максим Лапин</figcaption>
+            </figure>
+            <figure>
+              <blockquote>
+                «Также тут можно посмотреть фильм или поиграть в игры на большом
+                экране.»
+              </blockquote>
+              <figcaption>Андрей Полозов</figcaption>
+            </figure>
+            <figure>
+              <blockquote>
+                «Хорошее место, спокойное с очень приятным дизайном и
+                приветливым персоналом.»
+              </blockquote>
+              <figcaption>Светлана</figcaption>
+            </figure>
+            <figure>
+              <blockquote>«Топовый чай и конечно кальян»</blockquote>
+              <figcaption>Глеб</figcaption>
+            </figure>
+            <figure>
+              <blockquote>
+                «Здесь время пролетает незаметно, есть куча развлечений,
+                например настольные игры и покер.»
+              </blockquote>
+              <figcaption>Тимофей Плаксин</figcaption>
+            </figure>
+            <figure>
+              <blockquote>
+                «Отличное заведение с особенной атмосферой и персоналом.»
+              </blockquote>
+              <figcaption>Igorek Afganovich</figcaption>
+            </figure>
+          </div>
+          <div class="controls">
+            <button aria-label="Предыдущий отзыв">←</button
+            ><span id="counter"></span
+            ><button aria-label="Следующий отзыв">→</button>
+          </div>
+          <a
+            class="line"
+            href="https://yandex.ru/maps/org/206925296822/reviews/"
+            >Все отзывы на Яндекс Картах ↗</a
+          >
+        </div>
+      </section>
+
+      <section class="reserve">
+        <div>
+          <h2>Стол на вечер</h2>
+          <p>
+            Позвоните нам, чтобы выбрать время и уточнить, какие столики
+            свободны.
+          </p>
+          <a class="gold" href="tel:+79200880505">Забронировать стол</a>
+        </div>
+      </section>
+      <section id="contacts" class="wrap">
+        <h2>Контакты</h2>
+        <div class="details">
+          <div>
+            <small>Адрес</small>Орёл, Весёлая, 4<br /><a
+              class="line"
+              href="https://yandex.ru/maps/10/orel/?rtext=~52.971379%2C36.039257"
+              >Построить маршрут ↗</a
+            >
+          </div>
+          <div>
+            <small>Часы работы</small>Вс – Чт &nbsp; 16:00 – 00:00<br />Пт – Сб
+            &nbsp; 16:00 – 02:00
+          </div>
+          <div>
+            <small>Связаться</small
+            ><a href="tel:+79200880505">+7 920 088-05-05</a><br /><a
+              class="line"
+              href="https://t.me/oranzhereya_lounge"
+              >Telegram ↗</a
+            >
+          </div>
+        </div>
+        <button id="mapLoad" class="map" aria-controls="location">
+          Показать карту
+        </button>
+        <iframe
+          hidden
+          id="location"
+          title="Оранжерея на Яндекс Картах"
+          data-src="https://yandex.ru/map-widget/v1/?ll=36.039257%2C52.971379&amp;z=17&amp;pt=36.039257,52.971379,pm2gnm"
+        ></iframe>
+        <a class="line" href="https://yandex.ru/maps/-/CXt4VYI3"
+          >Открыть на Яндекс Картах ↗</a
+        >
+      </section>
+    </main>
+    <footer>
+      <span>© Оранжерея · 18+</span
+      ><a href="https://yandex.ru/maps/org/206925296822/gallery/"
+        >Фото с Яндекс Карт</a
+      ><a href="#home">Наверх ↑</a>
+    </footer>
+    <a class="gold float" href="tel:+79200880505" hidden>Забронировать стол</a>
+    <dialog id="navigation" aria-label="Навигация">
+      <button class="close" aria-label="Закрыть">×</button>
+    </dialog>
+    <dialog id="viewer" aria-label="Фотография зала">
+      <button class="close" aria-label="Закрыть">×</button><img alt="" />
+      <div class="controls">
+        <button data-step="-1" aria-label="Предыдущее фото">←</button
+        ><button data-step="1" aria-label="Следующее фото">→</button>
+      </div>
+    </dialog>
+  </body>
+</html>
