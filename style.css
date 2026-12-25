@@ -1100,7 +1100,6 @@ main {
   color: #42574b;
   font-size: 0.74em;
 }
-#menu .line,
 #menu button:hover,
 #tabs [aria-pressed="true"] {
   color: #31563f;
@@ -1114,6 +1113,7 @@ main {
 }
 #items {
   min-height: 17em;
+  margin-bottom: 0;
 }
 .tea {
   background: #121212;
