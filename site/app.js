@@ -225,9 +225,9 @@ function draw(now) {
   const travel = p * 0.32 + ease(0, 1, p) * 0.68;
   const copy = 1 - ease(0.04, 0.48, p);
   const chrome = 1 - ease(0.12, 0.55, p);
-  floating.hidden =
+  floating.inert =
     scroll < distance + height * 0.35 ||
-    (reserve.top > 0 && reserve.bottom < innerHeight);
+    (reserve.bottom > 0 && reserve.top < innerHeight);
   if (finished) return;
   if (title.inert !== (copy === 0)) title.inert = copy === 0;
   for (const el of chromeParts)
