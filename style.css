@@ -967,7 +967,17 @@ main {
 }
 #about {
   position: relative;
-  padding-block: 12vw 15vw;
+  padding-block: 5svh;
+}
+@media (min-width: 701px) {
+  #about {
+    min-height: 100svh;
+  }
+  #about .portraits {
+    width: min(100%, 62svh);
+    justify-self: center;
+    margin-bottom: min(5vw, 7.75svh);
+  }
 }
 #about:before,
 #contacts:before,
@@ -1006,7 +1016,7 @@ main {
   max-width: 37ch;
 }
 #about h2 {
-  font-size: clamp(62px, 8.7vw, 154px);
+  font-size: clamp(56px, min(8.7vw, 14svh), 154px);
 }
 .line {
   position: relative;
@@ -1251,9 +1261,11 @@ main {
     gap: 6px;
     font-size: 14px;
   }
-  #about,
+  #about {
+    padding-block: 7svh 92px;
+  }
   #gallery {
-    padding-block: 78px 92px;
+    padding-bottom: 92px;
   }
   #about p {
     max-width: 100%;
@@ -1443,7 +1455,7 @@ main {
     }
     @keyframes float-photo {
       from {
-        translate: 0 21%;
+        translate: 0 8%;
       }
       to {
         translate: 0 -17%;

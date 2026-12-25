@@ -210,7 +210,7 @@ function draw(now) {
   const reserve = reserveButton.getBoundingClientRect();
   const scroll = Math.max(0, scrollY);
   const goal = distance ? clamp(scroll / distance) : 0;
-  const skip = motion.matches || !distance || scroll > distance + height * 0.35;
+  const skip = motion.matches || !distance || scroll >= distance + height;
   const dt = lastTime ? Math.min(48, now - lastTime) : 16;
   const blend = skip ? 1 : 1 - Math.exp(-dt / 82);
   function follow(from, to) {
