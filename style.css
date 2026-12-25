@@ -183,8 +183,7 @@ header img {
   height: 100%;
   width: auto;
 }
-header nav,
-.down {
+header nav {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -244,9 +243,6 @@ h1 {
   align-items: center;
   gap: 10px;
   min-height: 44px;
-}
-.down {
-  padding: 8px;
 }
 .wrap {
   width: min(86%, 1440px);
@@ -919,6 +915,7 @@ h1 {
   transform: translate(3px, -3px);
 }
 .title .gold {
+  padding-inline: 2em;
   margin-top: clamp(26px, 4.6svh, 68px);
 }
 .base {
@@ -933,9 +930,6 @@ h1 {
   font-size: 0.81em;
   font-style: normal;
   letter-spacing: 0.035em;
-}
-.down svg {
-  width: 24px;
 }
 .controls button:hover {
   background: var(--cream);
@@ -958,9 +952,6 @@ h1 {
     animation-delay: 0.23s;
   }
 
-  .down svg {
-    animation: hint 2s ease-in-out 2;
-  }
   @keyframes unfold {
     from {
       opacity: 0;
@@ -968,11 +959,6 @@ h1 {
     }
   }
 
-  @keyframes hint {
-    50% {
-      transform: translateY(7px);
-    }
-  }
 }
 
 /* Interior */
@@ -1232,9 +1218,6 @@ main {
   .title h1 {
     font-size: 18.9vw;
   }
-  .base .down {
-    left: 50%;
-  }
 }
 @media (max-width: 700px) {
   .title h1 {
@@ -1256,12 +1239,6 @@ main {
   .gold {
     gap: 18px;
     padding: 16px 23px 16px 26px;
-  }
-  .base .down {
-    position: static;
-    transform: none;
-    justify-content: center;
-    width: 44px;
   }
   .base {
     bottom: max(28px, env(safe-area-inset-bottom));
