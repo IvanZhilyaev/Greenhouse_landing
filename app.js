@@ -283,24 +283,6 @@ motion.addEventListener("change", () => {
 });
 measure();
 
-const reveal = new IntersectionObserver((entries) => {
-  for (const entry of entries)
-    if (entry.isIntersecting) {
-      reveal.unobserve(entry.target);
-      if (!motion.matches)
-        entry.target.animate(
-          [
-            { opacity: 0, transform: "translateY(32px)" },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 850, easing: "cubic-bezier(.2,.7,.2,1)" },
-        );
-    }
-});
-all(".split>*,.tea>*,.reviews,.reserve>div,.row,.track,.details").forEach(
-  (el) => reveal.observe(el),
-);
-
 $("#mapLoad").onclick = () => {
   const map = $("#location");
   map.src = map.dataset.src;
@@ -539,38 +521,6 @@ function autoplay(section, delay, next) {
 }
 autoplay($("#gallery"), 5000, () => advance(1));
 autoplay(reviews, 7500, () => changeReview(1, true));
-
-// Change the photograph behind the foliage without moving the title.
-const rooms = [$(".room")];
-for (const id of [10, 5]) {
-  const photo = new Image();
-  photo.className = "room concealed";
-  photo.alt = photos.find(([key]) => key === id)[1];
-  photo.setAttribute("aria-hidden", "true");
-  photo.dataset.image = "assets/" + id + ".webp";
-  rooms.at(-1).after(photo);
-  rooms.push(photo);
-}
-let selected = 0;
-all("[data-scene]").forEach((button) => {
-  button.onclick = async () => {
-    selected =
-      (selected + Number(button.dataset.scene) + rooms.length) % rooms.length;
-    const image = rooms[selected];
-    if (!image.src) image.src = image.dataset.image;
-    try {
-      await image.decode();
-    } catch {
-      return;
-    }
-    if (image !== rooms[selected]) return;
-    rooms.forEach((room) => {
-      room.classList.toggle("concealed", room !== image);
-      room.setAttribute("aria-hidden", room !== image);
-    });
-    $(".scenes span").textContent = String(selected + 1).padStart(2, "0");
-  };
-});
 
 let captionIndex = -1;
 function updateCaption() {
