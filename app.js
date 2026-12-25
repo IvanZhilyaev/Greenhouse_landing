@@ -522,17 +522,97 @@ function autoplay(section, delay, next) {
 autoplay($("#gallery"), 5000, () => advance(1));
 autoplay(reviews, 7500, () => changeReview(1, true));
 
-let captionIndex = -1;
-function updateCaption() {
+let galleryIndex = -1;
+function updateGalleryProgress() {
   const index =
     (Math.round(track.scrollLeft / positionAt(1)) - 1 + photos.length) %
     photos.length;
-  if (index === captionIndex) return;
-  captionIndex = index;
-  $(".caption span").textContent = photos[index][1];
+  if (index === galleryIndex) return;
+  galleryIndex = index;
   $(".caption b").textContent =
     String(index + 1).padStart(2, "0") + " / " + photos.length;
   $(".caption").style.setProperty("--progress", (index + 1) / photos.length);
 }
-track.addEventListener("scroll", updateCaption, { passive: true });
-updateCaption();
+track.addEventListener("scroll", updateGalleryProgress, { passive: true });
+updateGalleryProgress();
+
+// Project the rim from the source photo into its object-fit: cover crop.
+// The canvas shares the photograph's scroll transform.
+function animateSteam() {
+  const pot = $(".teapot");
+  const image = pot.querySelector("img");
+  const canvas = pot.querySelector("canvas");
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  const { width, height } = canvas;
+  const sourceWidth = Number(image.getAttribute("width")),
+    sourceHeight = Number(image.getAttribute("height"));
+  const size = new ResizeObserver(([entry]) => {
+    const { width: w, height: h } = entry.contentRect;
+    const scale = Math.max(w / sourceWidth, h / sourceHeight);
+    const photoWidth = sourceWidth * scale;
+    const photoHeight = sourceHeight * scale;
+    canvas.style.left = w * 0.5 - photoWidth * 0.03 + "px";
+    const rim = h * 0.39 - photoHeight * 0.05;
+    canvas.style.top = rim + "px";
+    canvas.style.height = Math.min(photoWidth * 0.32, rim * 0.86) + "px";
+    canvas.style.width = photoWidth * 0.55 + "px";
+  });
+  size.observe(pot);
+
+  // Soft particles share an air current but widen and disperse as they rise.
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = 64;
+  const brush = sprite.getContext("2d");
+  const mist = brush.createRadialGradient(32, 32, 0, 32, 32, 32);
+  mist.addColorStop(0, "#fff9ee");
+  mist.addColorStop(0.46, "#fff9ee68");
+  mist.addColorStop(1, "#fff9ee00");
+  brush.fillStyle = mist;
+  brush.fillRect(0, 0, 64, 64);
+  const particles = Array.from({ length: 165 }, (_, i) => ({
+    start: Math.random(),
+    strand: (i % 3) - 1,
+    speed: 0.24 + Math.random() * 0.1,
+    drift: Math.random() - 0.5,
+    radius: 7 + Math.random() * 9,
+  }));
+  let active = false,
+    request,
+    last = 0,
+    seconds = 0;
+  function paint(now) {
+    request = requestAnimationFrame(paint);
+    if (now - last < 33) return;
+    seconds += Math.min(0.06, (now - last) / 1000);
+    last = now;
+    context.clearRect(0, 0, width, height);
+    for (const p of particles) {
+      const age = (p.start + seconds * p.speed) % 1;
+      const phase = seconds * 1.55 - age * 6 + p.strand * 1.7;
+      const x =
+        width / 2 +
+        p.strand * (32 + age * 18) +
+        p.drift * (19 + age * 65) +
+        Math.sin(phase) * (8 + age * 26) +
+        Math.sin(phase * 1.9) * age * 12;
+      const y = height * (1 - age);
+      const r = p.radius + age * 26;
+      context.globalAlpha = 0.085 * Math.min(1, age * 10) * (1 - age) ** 1.25;
+      context.drawImage(sprite, x - r, y - r * 1.55, r * 2, r * 3.1);
+    }
+  }
+  function update() {
+    cancelAnimationFrame(request);
+    if (active && !motion.matches && !document.hidden)
+      request = requestAnimationFrame(paint);
+    else context.clearRect(0, 0, width, height);
+  }
+  new IntersectionObserver(([entry]) => {
+    active = entry.isIntersecting;
+    update();
+  }).observe(pot);
+  document.addEventListener("visibilitychange", update);
+  motion.addEventListener("change", update);
+}
+animateSteam();
