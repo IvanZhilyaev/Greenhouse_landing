@@ -181,40 +181,108 @@ categories.forEach((name, i) => {
 const tabIndex = Number(new URLSearchParams(location.search).get("menu"));
 selectCategory(categories[tabIndex] ? tabIndex : 0);
 
-let frame;
-function draw() {
+const entrance = $(".entrance");
+const title = $(".title");
+const chromeParts = [$(".hero header"), $(".hero .base")];
+const reserveButton = $(".reserve .gold");
+const leaves = [$(".leaf.left"), $(".leaf.right")];
+const clamp = (n) => Math.min(1, Math.max(0, n));
+function ease(start, end, value) {
+  const n = clamp((value - start) / (end - start));
+  return n * n * (3 - 2 * n);
+}
+let frame,
+  lastTime = 0,
+  progress = 0,
+  pointerX = 0,
+  pointerY = 0,
+  x = 0,
+  y = 0;
+let distance = 0,
+  height = 0;
+function measure() {
+  height = hero.offsetHeight;
+  distance = Math.max(0, entrance.offsetHeight - height);
+  schedule();
+}
+function draw(now) {
   frame = null;
-  const height = hero.offsetHeight;
-  const reserve = $(".reserve .gold").getBoundingClientRect();
-  const fraction = Math.min(1, Math.max(0, scrollY / height));
+  const reserve = reserveButton.getBoundingClientRect();
+  const scroll = Math.max(0, scrollY);
+  const goal = distance ? clamp(scroll / distance) : 0;
+  const skip = motion.matches || !distance || scroll > distance + height * 0.35;
+  const dt = lastTime ? Math.min(48, now - lastTime) : 16;
+  const blend = skip ? 1 : 1 - Math.exp(-dt / 82);
+  function follow(from, to) {
+    const next = from + (to - from) * blend;
+    return Math.abs(next - to) < 0.0005 ? to : next;
+  }
+  const finished = progress === 1 && goal === 1 && !lastTime;
+  progress = follow(progress, goal);
+  x = follow(x, pointerX);
+  y = follow(y, pointerY);
+  const p = progress;
+  const travel = p * 0.32 + ease(0, 1, p) * 0.68;
+  const copy = 1 - ease(0.04, 0.48, p);
+  const chrome = 1 - ease(0.12, 0.55, p);
   floating.hidden =
-    fraction < 0.8 || (reserve.top > 0 && reserve.bottom < innerHeight);
-  const amount = motion.matches ? 0 : fraction;
-  hero.style.setProperty("--move", amount * 43 + "%");
-  hero.style.setProperty("--zoom", 1.04 + amount * 0.25);
+    scroll < distance + height * 0.35 ||
+    (reserve.top > 0 && reserve.bottom < innerHeight);
+  if (finished) return;
+  if (title.inert !== (copy === 0)) title.inert = copy === 0;
+  for (const el of chromeParts)
+    if (el.inert !== (chrome === 0)) el.inert = chrome === 0;
+  const style = hero.style;
+  style.setProperty("--x", x * (1 - travel) + "px");
+  style.setProperty("--y", y * (1 - travel) + "px");
+  style.setProperty("--zoom", 1.04 + travel * (innerWidth < 701 ? 0.29 : 0.44));
+  style.setProperty("--rise", -travel * 4 + "%");
+  style.setProperty("--shade", 1 - 0.75 * ease(0.16, 0.88, p));
+  style.setProperty("--copy", copy);
+  style.setProperty("--chrome", chrome);
+  style.setProperty("--lift", -ease(0, 0.64, p) * 24 + "%");
+  style.setProperty("--approach", 1 + 0.16 * ease(0, 0.57, p));
+  style.setProperty("--exit", ease(0.75, 1, p));
+  // Nearer leaves sweep past the viewer at slightly different times.
+  leaves.forEach((leaf, i) => {
+    const open = 0.18 * p + 0.82 * ease(0.08 + i * 0.05, 1 - i * 0.04, p);
+    leaf.style.setProperty(
+      "--spread",
+      open * (innerWidth < 701 ? 26 : 31) + "%",
+    );
+    leaf.style.setProperty("--depth", open * 230 + "px");
+    leaf.style.setProperty("--turn", open * 16 + "deg");
+    leaf.style.setProperty("--tilt", open * 5 + "deg");
+  });
+  if (progress !== goal || x !== pointerX || y !== pointerY) {
+    lastTime = now;
+    schedule();
+  } else lastTime = 0;
 }
 function schedule() {
   if (!frame) frame = requestAnimationFrame(draw);
 }
 addEventListener("scroll", schedule, { passive: true });
-addEventListener("resize", schedule);
-function shift(x = 0, y = 0) {
-  hero.style.setProperty("--x", x + "px");
-  hero.style.setProperty("--y", y + "px");
+const sceneSize = new ResizeObserver(measure);
+sceneSize.observe(entrance);
+sceneSize.observe(hero);
+function resetPointer() {
+  pointerX = pointerY = 0;
+  schedule();
 }
 hero.onpointermove = (e) => {
-  if (e.pointerType === "mouse" && !motion.matches)
-    shift(
-      (e.clientX / innerWidth - 0.5) * 16,
-      (e.clientY / innerHeight - 0.5) * 12,
-    );
+  if (e.pointerType !== "mouse" || motion.matches) return;
+  pointerX = (e.clientX / innerWidth - 0.5) * 16;
+  pointerY = (e.clientY / innerHeight - 0.5) * 12;
+  schedule();
 };
-hero.onpointerleave = () => shift();
-motion.onchange = () => {
-  shift();
-  draw();
-};
-draw();
+hero.onpointerleave = resetPointer;
+motion.addEventListener("change", () => {
+  resetPointer();
+  measure();
+});
+measure();
+
 const reveal = new IntersectionObserver((entries) => {
   for (const entry of entries)
     if (entry.isIntersecting) {
