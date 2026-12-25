@@ -141,6 +141,15 @@ const menu = {
 };
 const categories = Object.keys(menu);
 function selectCategory(i) {
+  if (!motion.matches && $("#items").children.length) {
+    $("#items").animate(
+      [
+        { opacity: 0, transform: "translateY(12px)" },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 420, easing: "ease-out" },
+    );
+  }
   all("#tabs button").forEach((btn, j) =>
     btn.setAttribute("aria-pressed", j === i),
   );
@@ -462,3 +471,50 @@ function autoplay(section, delay, next) {
 }
 autoplay($("#gallery"), 5000, () => advance(1));
 autoplay(reviews, 7500, () => changeReview(1, true));
+
+// Change the photograph behind the foliage without moving the title.
+const rooms = [$(".room")];
+for (const id of [10, 5]) {
+  const photo = new Image();
+  photo.className = "room concealed";
+  photo.alt = photos.find(([key]) => key === id)[1];
+  photo.setAttribute("aria-hidden", "true");
+  photo.dataset.image = "assets/" + id + ".webp";
+  rooms.at(-1).after(photo);
+  rooms.push(photo);
+}
+let selected = 0;
+all("[data-scene]").forEach((button) => {
+  button.onclick = async () => {
+    selected =
+      (selected + Number(button.dataset.scene) + rooms.length) % rooms.length;
+    const image = rooms[selected];
+    if (!image.src) image.src = image.dataset.image;
+    try {
+      await image.decode();
+    } catch {
+      return;
+    }
+    if (image !== rooms[selected]) return;
+    rooms.forEach((room) => {
+      room.classList.toggle("concealed", room !== image);
+      room.setAttribute("aria-hidden", room !== image);
+    });
+    $(".scenes span").textContent = String(selected + 1).padStart(2, "0");
+  };
+});
+
+let captionIndex = -1;
+function updateCaption() {
+  const index =
+    (Math.round(track.scrollLeft / positionAt(1)) - 1 + photos.length) %
+    photos.length;
+  if (index === captionIndex) return;
+  captionIndex = index;
+  $(".caption span").textContent = photos[index][1];
+  $(".caption b").textContent =
+    String(index + 1).padStart(2, "0") + " / " + photos.length;
+  $(".caption").style.setProperty("--progress", (index + 1) / photos.length);
+}
+track.addEventListener("scroll", updateCaption, { passive: true });
+updateCaption();
